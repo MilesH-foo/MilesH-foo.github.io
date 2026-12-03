@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+</head>
+<body>
+
+<h1 id="1_1">Text</h1>
+<p id="1_2">Instructions.</p>
+
+<button type="button" onclick="start()" id="1_3">Start</button>
+
+<script>
+	function foo() {
+    	document.getElementById(23).innerText = hi;
+        hi += "i"
+    }
+    function start() {
+    	for (let i = 1; i <= 3; i++) {
+        	document.getElementById("1_" + i).hidden = true;
+            let round = 3;
+            while(gameOn) {
+            	game(round);
+                round++;
+            }
+        }
+    }
+    function game() {
+    	pass
+    }
+</script>
+
+<script>
+	var hi = "hii";
+    var gameOn = true;
+</script>
+
+</body>
+</html>
