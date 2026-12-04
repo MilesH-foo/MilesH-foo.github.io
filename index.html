@@ -18,11 +18,11 @@
     function start() {
     	for (let i = 1; i <= 3; i++) {
         	document.getElementById("1_" + i).hidden = true;
-            let round = 3;
-            while(gameOn) {
-            	game(round);
-                round++;
-            }
+        }
+        let round = 3;
+        while(gameOn) {
+        	game(round);
+            round++;
         }
     }
     function game() {
