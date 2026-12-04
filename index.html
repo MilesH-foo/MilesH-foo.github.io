@@ -67,14 +67,21 @@
     
     function plrClicked(sId) {
     	gameResponse.push(sId);
+		if (gameResponse.length === round) {
+			document.dispatchEvent(plrResponded);
+		}
     }
-    
+    function waitForEvent(eventName) {
+    	return new Promise((resolve) => {
+			document.addEventListener(eventName, resolve, { once: true });
+    	});
+  	}
     function start() {
     	for (let i = 1; i <= 3; i++) {
         	document.getElementById("1_" + i).hidden = true;
         }
         //maybe add a wait to avoid the transition being jarring
-        let round = 3;
+		round = 3;
         if (curGameTypeId.length === 2) {
         	let pass = "";
         } else if (curGameTypeId.length === 1) {
@@ -120,9 +127,7 @@
         if (gameOn) {
         	document.getElementById("2_1").hidden = false;
             document.getElementById("2_2").hidden = false;
-            //await new Promise((resolve) => {
-			//	buttonElement.addEventListener("click", resolve, { once: true});
-  			//});
+            waitForEvent(plrResponded);
             document.getElementById("2_1").hidden = true;
             document.getElementById("2_2").hidden = true;
         }
@@ -131,12 +136,13 @@
 
 <script>
 	var hi = "hii";
+	var round = 3;
     var gameResponse = [];
     var gameOn = true;
     //  eventually use cookies/persistent data for below
     var curGameTypeId = "";
     
-    //const plrResponded = new CustomEvent("plrResponded", {detail: {success: );
+    const plrResponded = new CustomEvent("plrResponded");
 </script>
 
 </body>
