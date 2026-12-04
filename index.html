@@ -120,9 +120,9 @@
         if (gameOn) {
         	document.getElementById("2_1").hidden = false;
             document.getElementById("2_2").hidden = false;
-            await new Promise((resolve) => {
-				buttonElement.addEventListener("click", resolve, { once: true});
-  			});
+            //await new Promise((resolve) => {
+			//	buttonElement.addEventListener("click", resolve, { once: true});
+  			//});
             document.getElementById("2_1").hidden = true;
             document.getElementById("2_2").hidden = true;
         }
