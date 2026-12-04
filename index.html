@@ -59,7 +59,7 @@
 <script>
 	function foo() {
     	document.getElementById(23).innerText = hi;
-    	hi += "i"
+    	hi += "i";
     }
     function sleep(s) {
     	return new Promise(resolve => setTimeout(resolve, 1000 * s));
@@ -101,7 +101,7 @@
         	gameOrd.push(Math.floor(Math.random() * 4) + 1);
         }
         for (let i = 0; i < round; i++) {
-        	let curShape = document.getElementById(curGameTypeId.at(-1) + gameOrd[i])
+        	let curShape = document.getElementById(curGameTypeId.at(-1) + gameOrd[i]);
         	curShape.hidden = false;
             sleep(1);
             curShape.hidden = true;
@@ -111,7 +111,7 @@
         }
         while (gameOn) {
         	for (let i = 0; i < gameResponse.length; i++) {
-            	gameOn = gameResponse[i] === gameOrd[i]
+            	gameOn = gameResponse[i] === gameOrd[i];
             }
             if (gameResponse.length === gameOrd.length) {
             	break;
@@ -136,7 +136,7 @@
     //  eventually use cookies/persistent data for below
     var curGameTypeId = "";
     
-    const plrResponded = new CustomEvent("plrResponded", {detail: {success: );
+    //const plrResponded = new CustomEvent("plrResponded", {detail: {success: );
 </script>
 
 </body>
