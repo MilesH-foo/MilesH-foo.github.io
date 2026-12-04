@@ -85,10 +85,8 @@
             }
         } else {
         	if (Math.random() > 0.5) {
-            	hasPlayedMonochrome = true;
                 curGameTypeId = "m";
             } else {
-            	hasPlayedColor = true;
                 curGameTypeId = "c";
             }
         }
@@ -135,9 +133,7 @@
 	var hi = "hii";
     var gameResponse = [];
     var gameOn = true;
-    <!-- eventually use cookies/persistent data for below -->
-    var hasPlayedMonochrome = false;
-    var hasPlayedColor = false;
+    //  eventually use cookies/persistent data for below
     var curGameTypeId = "";
     
     const plrResponded = new CustomEvent("plrResponded", {detail: {success: );
