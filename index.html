@@ -7,32 +7,140 @@
 
 <h1 id="1_1">Text</h1>
 <p id="1_2">Instructions.</p>
-
 <button type="button" onclick="start()" id="1_3">Start</button>
+
+<p hidden id="2_1">Correct!</p>
+<button hidden id="2_2" type="button" onclick="" id="1_3">Continue</button>
+
+<img hidden id="m1" src="m_1.png" alt="Star">
+<img hidden id="m2" src="m_2.png" alt="Circle">
+<img hidden id="m3" src="m_3.png" alt="Triangle">
+<img hidden id="m4" src="m_4.png" alt="Diamond">
+
+<img hidden id="c1" src="c_1.png" alt="Red Star">
+<img hidden id="c2" src="c_2.png" alt="Blue Circle">
+<img hidden id="c3" src="c_3.png" alt="Green Triangle">
+<img hidden id="c4" src="c_4.png" alt="Purple Diamond">
+
+<button hidden id="bm1" type="button" onclick="alert('Clicked!')">
+  <img src="m_1.png" alt="Submit" width="24" height="24">
+  Click Me
+</button>
+<button hidden id="bm2" type="button" onclick="alert('Clicked!')">
+  <img src="m_2.png" alt="Submit" width="24" height="24">
+  Click Me
+</button>
+<button hidden id="bm3" type="button" onclick="alert('Clicked!')">
+  <img src="m_3.png" alt="Submit" width="24" height="24">
+  Click Me
+</button>
+<button hidden id="bm4" type="button" onclick="alert('Clicked!')">
+  <img src="m_4.png" alt="Submit" width="24" height="24">
+  Click Me
+</button>
+
+<button hidden id="bc1" type="button" onclick="alert('Clicked!')">
+  <img src="m_1.png" alt="Submit" width="24" height="24">
+  Click Me
+</button>
+<button hidden id="bc2" type="button" onclick="alert('Clicked!')">
+  <img src="m_2.png" alt="Submit" width="24" height="24">
+  Click Me
+</button>
+<button hidden id="bc3" type="button" onclick="alert('Clicked!')">
+  <img src="m_3.png" alt="Submit" width="24" height="24">
+  Click Me
+</button>
+<button hidden id="bc4" type="button" onclick="alert('Clicked!')">
+  <img src="m_4.png" alt="Submit" width="24" height="24">
+  Click Me
+</button>
 
 <script>
 	function foo() {
     	document.getElementById(23).innerText = hi;
-        hi += "i"
+    	hi += "i"
     }
+    function sleep(s) {
+    	return new Promise(resolve => setTimeout(resolve, 1000 * s));
+	}
+    
+    function plrClicked(sId) {
+    	gameResponse.push(sId);
+    }
+    
     function start() {
     	for (let i = 1; i <= 3; i++) {
         	document.getElementById("1_" + i).hidden = true;
         }
+        //maybe add a wait to avoid the transition being jarring
         let round = 3;
+        if (curGameTypeId.length === 2) {
+        	let pass = "";
+        } else if (curGameTypeId.length === 1) {
+        	if (curGameTypeId === "c") {
+            	curGameTypeId = "cm";
+            } else {
+            	curGameTypeId = "mc";
+            }
+        } else {
+        	if (Math.random() > 0.5) {
+            	hasPlayedMonochrome = true;
+                curGameTypeId = "m";
+            } else {
+            	hasPlayedColor = true;
+                curGameTypeId = "c";
+            }
+        }
         while(gameOn) {
         	game(round);
             round++;
         }
     }
-    function game() {
-    	pass
+    function game(round) {
+    	const gameOrd = [];
+    	for (let i = 1; i <= round; i++) {
+        	gameOrd.push(Math.floor(Math.random() * 4) + 1);
+        }
+        for (let i = 0; i < round; i++) {
+        	let curShape = document.getElementById(curGameTypeId.at(-1) + gameOrd[i])
+        	curShape.hidden = false;
+            sleep(1);
+            curShape.hidden = true;
+        }
+        for (let i = 1; i <= round; i++) {
+        	document.getElementById("b" + curGameTypeId.at(-1) + i).hidden = false;
+        }
+        while (gameOn) {
+        	for (let i = 0; i < gameResponse.length; i++) {
+            	gameOn = gameResponse[i] === gameOrd[i]
+            }
+            if (gameResponse.length === gameOrd.length) {
+            	break;
+            }
+        }
+        if (gameOn) {
+        	document.getElementById("2_1").hidden = false;
+            document.getElementById("2_2").hidden = false;
+            await new Promise((resolve) => {
+				buttonElement.addEventListener("click", resolve, { once: true});
+  			});
+            document.getElementById("2_1").hidden = true;
+            document.getElementById("2_2").hidden = true;
+        }
     }
 </script>
 
 <script>
 	var hi = "hii";
+    var gameResponse = [];
     var gameOn = true;
+    <!-- eventually use cookies/persistent data for below -->
+    var hasPlayedMonochrome = false;
+    var hasPlayedColor = false;
+    var curGameTypeId = "";
+    
+    const plrResponded = new CustomEvent("plrResponded", {detail: {success: );
 </script>
 
 </body>
