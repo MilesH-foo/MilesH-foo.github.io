@@ -56,11 +56,23 @@
     async function sleep(s) {
     	return new Promise(resolve => setTimeout(resolve, 1000 * s));
 	}
+    function arrEqual(a, b) {
+    	if (a.length === b.length) {
+        	for (let i = 0; i < a.length; i++) {
+            	if (a[i] !== b[i]) {
+                	return false;
+                }
+            }
+        } else {
+        	return false;
+        }
+        return true;
+    }
     
     function plrClicked(sId) {
     	gameResponse.push(sId);
         console.log(gameResponse + " vs " + round);
-		if (gameResponse.length === round) {
+		if (gameResponse.length === round || gameResponse.at(-1) !== gameOrd[gameResponse.length - 1]) {
         	console.log("event sent");
 			document.dispatchEvent(plrResponded);
 		}
@@ -99,7 +111,7 @@
         }
     }
     async function game(round) {
-    	const gameOrd = [];
+    	gameOrd = [];
     	for (let i = 1; i <= round; i++) {
         	gameOrd.push(Math.floor(Math.random() * 4) + 1);
         }
@@ -121,8 +133,10 @@
         //    	break;
         //    }
         //}
+        gameResponse = [];
         await waitForEvent("plrResponded");
         console.log("event recieved!");
+        gameOn = arrEqual(gameResponse, gameOrd);
         if (gameOn) {
         	document.getElementById("2_1").hidden = false;
             document.getElementById("2_2").hidden = false;
@@ -130,12 +144,16 @@
             document.getElementById("2_1").hidden = true;
             document.getElementById("2_2").hidden = true;
         }
+        for (let i = 1; i <= 4; i++) {
+        	document.getElementById("b" + curGameTypeId.at(-1) + i).hidden = true;
+        }
     }
 </script>
 
 <script>
 	var hi = "hii";
 	var round = 3;
+    var gameOrd = [];
     var gameResponse = [];
     var gameOn = true;
     //  eventually use cookies/persistent data for below
