@@ -15,6 +15,7 @@
 <p hidden id="3_2">Thanks for participating!</p>
 
 <button type="button" onclick="start()" id="1_3">Start</button>
+<p id="1_4" style="font-size: 12px; color: #aaaaaa">v40</p>
 
 <img hidden id="m1" src="m_1.png" alt="Star">
 <img hidden id="m2" src="m_2.png" alt="Circle">
@@ -102,7 +103,7 @@
         document.getElementById("3_1").hidden = true;
         document.getElementById("3_2").hidden = true;
     	gameOn = true;
-    	for (let i = 1; i <= 3; i++) {
+    	for (let i = 1; i <= 4; i++) {
         	document.getElementById("1_" + i).hidden = true;
         }
         //maybe add a wait to avoid the transition being jarring
