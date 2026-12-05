@@ -5,8 +5,8 @@
 </head>
 <body>
 
-<h1 id="1_1">Text</h1>
-<p id="1_2">Instructions.</p>
+<h1 id="1_1">Memory Test</h1>
+<p id="1_2">Upon pressing Start, you will be shown three shapes. Four shape buttons will then appear. Press them in the order the shapes were displayed in. Good luck!</p>
 
 <p hidden id="2_1">Correct!</p>
 <button hidden id="2_2" type="button" onclick="">Continue</button>
@@ -145,6 +145,7 @@
             console.log("shape" + gameOrd[i]);
             await sleep(1);
             curShape.hidden = true;
+            await sleep(0.3);
         }
         for (let i = 1; i <= 4; i++) {
         	document.getElementById("b" + curGameTypeId.at(-1) + i).hidden = false;
