@@ -148,9 +148,7 @@
         	await game(round);
             round++;
         }
-		console.log(curGameTypeId);
-		console.log(curGameTypeId.get(-1));
-		saveData(curGameTypeId.get(-1), round - 1);
+		saveData(curGameTypeId.at(-1), round - 1);
         let gameOverP = document.getElementById("3_2");
         let gameTypeIdVerbose = "";
         let nextGameTypeIdVerbose = "";
