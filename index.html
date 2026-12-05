@@ -247,6 +247,8 @@
     var app = initializeApp(firebaseConfig);
     var analytics = getAnalytics(app);
     var db = getFirestore(app);
+	window.db = db;
+	window.addDoc = addDoc;
 </script>
 
 </body>
