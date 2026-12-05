@@ -7,10 +7,14 @@
 
 <h1 id="1_1">Text</h1>
 <p id="1_2">Instructions.</p>
-<button type="button" onclick="start()" id="1_3">Start</button>
 
 <p hidden id="2_1">Correct!</p>
-<button hidden id="2_2" type="button" onclick="" id="1_3">Continue</button>
+<button hidden id="2_2" type="button" onclick="">Continue</button>
+
+<h1 hidden id="3_1">Game Over!</h1>
+<p hidden id="3_2">Thanks for participating!</p>
+
+<button type="button" onclick="start()" id="1_3">Start</button>
 
 <img hidden id="m1" src="m_1.png" alt="Star">
 <img hidden id="m2" src="m_2.png" alt="Circle">
@@ -72,33 +76,34 @@
     function plrClicked(sId) {
     	gameResponse.push(sId);
         console.log(gameResponse + " vs " + round);
-		if (gameResponse.length === round || gameResponse.at(-1) !== gameOrd[gameResponse.length - 1]) {
+		if (gameResponse.length === round || sId !== gameOrd[gameResponse.length - 1]) {
         	console.log("event sent");
 			document.dispatchEvent(plrResponded);
 		}
     }
-    async function waitForEvent(eventName) {
+    async function waitForEvent(elem, eventName) {
     	return new Promise((resolve) => {
-            document.addEventListener(eventName, (event) => {
+            elem.addEventListener(eventName, (event) => {
             	resolve(event);
             }, { once: true });
     	});
   	}
     async function start() {
+        document.getElementById("3_1").hidden = true;
+        document.getElementById("3_2").hidden = true;
+    	gameOn = true;
     	for (let i = 1; i <= 3; i++) {
         	document.getElementById("1_" + i).hidden = true;
         }
         //maybe add a wait to avoid the transition being jarring
 		round = 3;
-        if (curGameTypeId.length === 2) {
-        	let pass = "";
-        } else if (curGameTypeId.length === 1) {
+        if (curGameTypeId.length === 1) {
         	if (curGameTypeId === "c") {
             	curGameTypeId = "cm";
             } else {
             	curGameTypeId = "mc";
             }
-        } else {
+        } else if (curGameTypeId.length === 0) {
         	if (Math.random() > 0.5) {
                 curGameTypeId = "m";
             } else {
@@ -109,6 +114,25 @@
         	await game(round);
             round++;
         }
+        let gameOverP = document.getElementById("3_2");
+        let gameTypeIdVerbose = "";
+        let nextGameTypeIdVerbose = "";
+        if (curGameTypeId.length === 2) {
+        	GameOverP.textContent = "Thanks for participating in both studies!";
+    		document.getElementById("3_1").hidden = false;
+        	gameOverP.hidden = false;
+        	return;
+        } else if (curGameTypeId === "c") {
+        	gameTypeIdVerbose = "colorful shapes";
+            nextGameTypeIdVerbose = "monochrome shapes";
+        } else {
+        	gameTypeIdVerbose = "monochrome shapes";
+            nextGameTypeIdVerbose = "colorful shapes";
+        }
+        gameOverP.textContent = "Thank you for participating in our statistics project! Your memory test involved " + gameTypeIdVerbose + ". If you would like to participate in the " + nextGameTypeIdVerbose + " experiment, press start.";
+        document.getElementById("1_3").hidden = false;
+    	document.getElementById("3_1").hidden = false;
+        gameOverP.hidden = false;
     }
     async function game(round) {
     	gameOrd = [];
@@ -118,7 +142,7 @@
         for (let i = 0; i < round; i++) {
         	let curShape = document.getElementById(curGameTypeId.at(-1) + gameOrd[i]);
         	curShape.hidden = false;
-            console.log("shape" + i);
+            console.log("shape" + gameOrd[i]);
             await sleep(1);
             curShape.hidden = true;
         }
@@ -134,18 +158,19 @@
         //    }
         //}
         gameResponse = [];
-        await waitForEvent("plrResponded");
+        await waitForEvent(document, "plrResponded");
         console.log("event recieved!");
         gameOn = arrEqual(gameResponse, gameOrd);
-        if (gameOn) {
-        	document.getElementById("2_1").hidden = false;
-            document.getElementById("2_2").hidden = false;
-            waitForEvent(plrResponded);
-            document.getElementById("2_1").hidden = true;
-            document.getElementById("2_2").hidden = true;
-        }
         for (let i = 1; i <= 4; i++) {
         	document.getElementById("b" + curGameTypeId.at(-1) + i).hidden = true;
+        }
+        if (gameOn) {
+        	document.getElementById("2_1").textContent = "Correct! The next round will have " + (round + 1) + " shapes.";
+        	document.getElementById("2_1").hidden = false;
+            document.getElementById("2_2").hidden = false;
+            await waitForEvent(document.getElementById("2_2"), "click");
+            document.getElementById("2_1").hidden = true;
+            document.getElementById("2_2").hidden = true;
         }
     }
 </script>
