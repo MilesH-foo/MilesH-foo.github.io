@@ -53,6 +53,8 @@
 </button>
 
 <script>
+	import { writeFile } from 'node:fs/promises';
+	
 	function foo() {
     	document.getElementById(23).innerText = hi;
     	hi += "i";
@@ -72,6 +74,14 @@
         }
         return true;
     }
+	async function saveData(t, r) {
+		try {
+			await writeFile(results.csv, t + ", " + r + "\n", "utf8");
+			console.log("saved data.");
+		} catch (err) {
+			console.error(err);
+		}
+	}
     
     function plrClicked(sId) {
     	gameResponse.push(sId);
@@ -114,6 +124,7 @@
         	await game(round);
             round++;
         }
+		saveData(curGameTypeId.get(-1), round - 1);
         let gameOverP = document.getElementById("3_2");
         let gameTypeIdVerbose = "";
         let nextGameTypeIdVerbose = "";
