@@ -15,7 +15,10 @@
 <p hidden id="3_2" style="font-size: 40px;">Thanks for participating!</p>
 
 <button type="button" onclick="start()" id="1_3" style="padding: 100px 200px; font-size: 50px">Start</button>
-<p id="1_4" style="font-size: 24px; color: #aaaaaa">v50</p>
+<p id="1_4" style="font-size: 24px; color: #aaaaaa">v51</p>
+
+<p hidden id="4_1" style="font-size: 40px;">Sorry, it seems you've already participated. If you believe this is an error, press the button below to access the experiment.</p>
+<button hidden id="4_2" style="padding: 50px 100px; font-size: 50px" onclick="">Continue</button>
 
 <img hidden id="m1" src="m_1.png" alt="Star">
 <img hidden id="m2" src="m_2.png" alt="Circle">
@@ -106,7 +109,11 @@
 			console.error(err);
 		}
 	}
-    
+
+	function toHome() {
+		localStorage.clear();
+		location.reload();
+	}
     function plrClicked(sId) {
     	gameResponse.push(sId);
         console.log(gameResponse + " vs " + round);
@@ -137,6 +144,7 @@
             } else {
             	curGameTypeId = "mc";
             }
+			localStorage.setItem("notNewUser", true);
         } else if (curGameTypeId.length === 0) {
         	if (Math.random() > 0.5) {
                 curGameTypeId = "m";
@@ -219,8 +227,15 @@
     var gameOn = true;
     //  eventually use cookies/persistent data for below
     var curGameTypeId = "";
-    
     const plrResponded = new Event("plrResponded");
+
+	if (localStorage.getItem("notNewUser")) {
+    	for (let i = 1; i <= 4; i++) {
+        	document.getElementById("1_" + i).hidden = true;
+        }
+		document.getElementById("4_1").hidden = false;
+		document.getElementById("4_2").hidden = false;
+	}
 </script>
 
 <script type="module">
