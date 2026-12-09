@@ -15,7 +15,7 @@
 <p hidden id="3_2" style="font-size: 40px;">Thanks for participating!</p>
 
 <button type="button" onclick="start()" id="1_3" style="padding: 100px 200px; font-size: 50px">Start</button>
-<p id="1_4" style="font-size: 24px; color: #aaaaaa">v53</p>
+<p id="1_4" style="font-size: 24px; color: #aaaaaa">v54</p>
 
 <p hidden id="4_1" style="font-size: 40px;">Sorry, it seems you've already participated. If you believe this is an error, press the button below to access the experiment.</p>
 <button hidden id="4_2" style="padding: 50px 100px; font-size: 50px" onclick="toHome()">Continue</button>
@@ -228,7 +228,6 @@
     //  eventually use cookies/persistent data for below
     var curGameTypeId = "";
     const plrResponded = new Event("plrResponded");
-	localStorage.clear();
 
 	if (localStorage.getItem("notNewUser")) {
     	for (let i = 1; i <= 4; i++) {
