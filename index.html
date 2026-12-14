@@ -15,7 +15,7 @@
 <p hidden id="3_2" style="font-size: 40px;">Thanks for participating!</p>
 
 <button type="button" onclick="start()" id="1_3" style="padding: 100px 200px; font-size: 50px">Start</button>
-<p id="1_4" style="font-size: 24px; color: #aaaaaa">v58</p>
+<p id="1_4" style="font-size: 24px; color: #aaaaaa">v59</p>
 
 <p hidden id="4_1" style="font-size: 40px;">Sorry, it seems you've already participated. If you believe this is an error, press the button below to access the experiment.</p>
 <button hidden id="4_2" style="padding: 50px 100px; font-size: 50px" onclick="toHome()">Continue</button>
@@ -161,6 +161,7 @@
         }
         //maybe add a wait to avoid the transition being jarring
 		round = 3;
+		countr = 0;
         if (curGameTypeId.length === 1) {
         	if (curGameTypeId === "c") {
             	curGameTypeId = "cm";
@@ -202,9 +203,10 @@
     }
     async function game(round) {
     	gameOrd = [];
-    	for (let i = 1; i <= round; i++) {
-        	gameOrd.push(Math.floor(Math.random() * 4) + 1);
+    	for (let i = countr; i < round + countr; i++) {
+        	gameOrd.push(gme[i%50]);
         }
+		counter += round
         for (let i = 0; i < round; i++) {
         	let curShape = document.getElementById(curGameTypeId.at(-1) + gameOrd[i]);
         	curShape.hidden = false;
@@ -250,8 +252,10 @@
 	console.log(sesId);
 	var hi = "hii";
 	var round = 3;
+	var countr = 0;
     var gameOrd = [];
     var gameResponse = [];
+	var gme = [4,4,2,1,3,3,2,2,3,1,4,2,4,3,4,3,3,1,1,1,1,2,2,1,2,4,2,4,3,4,2,4,2,4,3,3,4,3,3,1,2,3,3,2,4,1,3,1,3,4];
     var gameOn = true;
     //  eventually use cookies/persistent data for below
     var curGameTypeId = "";
